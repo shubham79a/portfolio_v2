@@ -28,6 +28,11 @@ export const projects: Project[] = [
     stack: ["Node.js", "TypeScript", "Redis", "PostgreSQL", "Docker"],
     links: [
       {
+        label: "Live",
+        href: "https://queueflow-ph5g.onrender.com/",
+        display: "queueflow-ph5g.onrender.com",
+      },
+      {
         label: "Source",
         href: "https://github.com/shubham79a/QueueFlow",
         display: "github.com/shubham79a/QueueFlow",

@@ -73,7 +73,7 @@ export function Contact() {
             <dt className="text-xs text-muted">Résumé</dt>
             <dd>
               <a
-                href={site.resume}
+                href={"https://drive.google.com/file/d/1x1jBeg3Lhcdt0vT7sWD_6W0fwt_nme1z/view?usp=drive_link"}
                 target="_blank"
                 rel="noreferrer noopener"
                 className="link-rule text-sm break-all text-ink"
