@@ -11,10 +11,9 @@ export function Work() {
   return (
     <Section id="work" label="Selected work" meta={`${projects.length} projects`}>
       <Reveal>
-        {/* Not "then kept running": only one of the two is deployed
-            anywhere, and the other's whole point is what it does when it
-            stops running. */}
-        <Lead>Two things I built end to end, down to the failure modes.</Lead>
+        {/* Not "then kept running": not all are deployed live, and the
+            point is what they do when things fail. */}
+        <Lead>Four things I built end to end, down to the failure modes.</Lead>
       </Reveal>
 
       <Stagger className="mt-12" stagger={0.12}>

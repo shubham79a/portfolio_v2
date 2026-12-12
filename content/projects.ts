@@ -62,4 +62,62 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    name: "DocVault",
+    summary:
+      "A tenant-isolated RAG document chat built from scratch without an orchestration framework, so that retrieval isolation, table parsing, and citation grounding are enforced directly in SQL.",
+    points: [
+      "Next.js 15 workspace and Express API over PostgreSQL 17 (pgvector + tsvector), with 202 Accepted async PDF ingestion, HTTP-only cookie JWT auth, and a one-command Docker Compose stack.",
+      "Page-aware Markdown transcription keeps table rows intact and repeats headers across split chunks; hybrid retrieval blends 1536-dim cosine similarity (0.75) and ts_rank_cd (0.25) with user_id and is_active = true filtered inside SQL before ranking.",
+      "Atomic Prisma transactions swap v1 to v2 and purge old chunks so superseded versions do not leak, while hard deletes cascade across PostgreSQL and disk storage. Out-of-scope queries hit a 0.32 similarity abstention gate, and retrieved chunks sit inside XML delimiters against prompt injection.",
+      "SSE-streamed answers with clickable [1] page-level citations opening a verbatim Source Inspector drawer, backed by exponential backoff with jitter and automatic model fallback across 429 and 503 spikes.",
+    ],
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Express",
+      "PostgreSQL",
+      "pgvector",
+      "Docker",
+    ],
+    links: [
+      {
+        label: "Demo",
+        href: "https://youtu.be/WZnVILMzNVs",
+        display: "youtu.be/WZnVILMzNVs",
+      },
+      {
+        label: "Source",
+        href: "https://github.com/shubham79a/virallens-doc-chat",
+        display: "github.com/shubham79a/virallens-doc-chat",
+      },
+    ],
+  },
+  {
+    name: "StagePass",
+    summary:
+      "A full-stack event discovery and ticket booking platform that uses PostgreSQL row-level locking and transactional seat accounting to prevent overselling under concurrent load.",
+    points: [
+      "Layered Node.js and Express API (routes, middlewares, controllers, services, Prisma/PostgreSQL) over a Dockerized stack, with Zod request validation and stateless JWT role-based access control separating ATTENDEE and ORGANIZER permissions.",
+      "Ticket booking and cancellation flows wrapped in prisma.$transaction using PostgreSQL row-level locking (SELECT ... FOR UPDATE), serializing concurrent last-seat requests while enforcing ownership (403) and preventing duplicate seat restoration (409).",
+      "Owner-scoped Organizer Studio CRUD with server-side capacity guardrails blocking reductions of totalSeats below active bookings, paired with a React, Vite, and Tailwind CSS UI featuring multi-criteria filtering, live INR (₹) calculation, and automatic past-event expiration.",
+      "Developed via TDD with 43/43 passing Vitest and Supertest integration tests against an isolated PostgreSQL test database, including parallel-request contention and cancellation rollback verification.",
+    ],
+    stack: [
+      "React",
+      "TypeScript",
+      "Express",
+      "Prisma",
+      "PostgreSQL",
+      "Vitest",
+      "Docker",
+    ],
+    links: [
+      {
+        label: "Source",
+        href: "https://github.com/shubham79a/event-ticket-booking-system",
+        display: "github.com/shubham79a/event-ticket-booking-system",
+      },
+    ],
+  },
 ];
