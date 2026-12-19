@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
   return [
     { url: site.url, lastModified },
+    { url: `${site.url}/projects`, lastModified },
     { url: `${site.url}/stats`, lastModified },
   ];
 }

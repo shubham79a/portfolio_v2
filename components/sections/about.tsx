@@ -16,47 +16,24 @@ export function About() {
         <div className="mt-10 grid gap-8 md:grid-cols-2 md:gap-12">
           <div className="space-y-5 text-base text-ink/80">
             <p>
-              I&rsquo;m in my last year of computer science at IIIT Ranchi, and
-              most of what I actually know came from shipping things that then
-              had to keep working. I build platforms across the stack, which in
-              practice means the interface and the machinery behind it are the
-              same job. At Practitionist that meant a booking engine for
-              consultations, subscriptions, webinars and classes &mdash;
-              availability windows, conflict-aware rescheduling, and a
-              constraint layer of frequency caps, plan durations and
-              subscription quotas, all enforced on the server because a rule
-              a client can skip is not a rule.
+              I&rsquo;m a final-year computer science student at IIIT Ranchi,
+              and most of what I know came from shipping backend-heavy systems
+              that had to stay predictable under real constraints.
             </p>
             <p>
-              The same job also meant role-based APIs across four dashboards
-              with permissions checked at the route and at the resource, which
-              took booking failures down by 30%, and caching on the
-              availability lookup that every other screen depended on, which
-              took 15% off response times. Before that, at Ziovy, I built an
-              admin platform for rewards and campaigns and cut dashboard
-              latency by 35%, mostly by asking GraphQL for the fields each view
-              actually rendered rather than everything it could.
+              I treat the interface and the machinery behind it as one job
+              &mdash; enforcing business rules on the server, locking rows in
+              SQL instead of hoping concurrency behaves, and writing tests
+              that break things mid-flight to prove nothing was lost.
             </p>
           </div>
 
           <div className="space-y-5 text-base text-ink/80">
             <p>
-              Left to my own devices I go looking for the failure modes. That
-              is what QueueFlow is: a distributed job queue built on raw Redis
-              primitives instead of a library, so that at-least-once delivery,
-              crash recovery and idempotency were mine to get right. Its test
-              suite SIGKILLs workers mid-job, and the result I care about is
-              320 jobs with zero lost and zero duplicated, proven by
-              side-effect rows rather than by hoping.
-            </p>
-            <p>
-              The other half of my time goes to competitive programming
-              &mdash; LeetCode, Codeforces and CodeChef, 800+ problems and a
-              Knight badge so far. It&rsquo;s the same instinct as the
-              engineering work: a problem, a hard constraint, and no credit for
-              a solution that only holds on the easy input. I&rsquo;m looking
-              for a software developer internship or a graduate role where that
-              gets used.
+              Outside product work, I spend my time on competitive programming
+              &mdash; the same habit in smaller quarters: strict time limits,
+              adversarial edge cases, and no credit for a solution that only
+              holds on the happy path.
             </p>
 
             <dl className="border-t border-line pt-5 text-sm">

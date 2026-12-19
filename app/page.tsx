@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Hero, type HeroLiveStat } from "@/components/hero";
 import { About } from "@/components/sections/about";
 import { Experience } from "@/components/sections/experience";
@@ -12,6 +13,7 @@ import {
   totalSolved,
   STATS_REVALIDATE,
 } from "@/lib/stats";
+import { site } from "@/content/site";
 import { formatNumber, round } from "@/lib/utils";
 
 /**
@@ -36,6 +38,29 @@ import { formatNumber, round } from "@/lib/utils";
 export const dynamic = "force-static";
 
 export const revalidate: typeof STATS_REVALIDATE = 1800;
+
+const homeTitle = `${site.name} — Software Developer · IIIT Ranchi`;
+const homeDescription =
+  "Shubham Kumar — Software Developer & B.Tech CSE student at IIIT Ranchi (2023–2027, CGPA 8.15). Backend systems, distributed queues, RAG & full-stack apps.";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: homeTitle,
+  },
+  description: homeDescription,
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: homeTitle,
+    description: homeDescription,
+    url: "/",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: homeTitle,
+    description: homeDescription,
+  },
+};
 
 export default async function HomePage() {
   const stats = await getStats();

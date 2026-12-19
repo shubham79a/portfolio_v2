@@ -11,16 +11,36 @@ import { site } from "@/content/site";
 import "./globals.css";
 
 const description =
-  "Shubham Kumar is a software developer and competitive programmer, B.Tech Computer Science at IIIT Ranchi (CGPA 8.15, class of 2027). He builds platforms end to end, from interface to infrastructure, and is open to software developer internships and graduate roles.";
+  "Shubham Kumar — Software Developer & B.Tech CSE student at IIIT Ranchi (2023–2027, CGPA 8.15). Backend systems, distributed queues, RAG & full-stack apps.";
+
+const defaultTitle = `${site.name} — Software Developer · IIIT Ranchi`;
 
 export const metadata: Metadata = {
   metadataBase: site.url.startsWith("http") ? new URL(site.url) : undefined,
   title: {
-    default: `${site.name} — ${site.role}`,
+    default: defaultTitle,
     template: `%s — ${site.name}`,
   },
   description,
-  authors: [{ name: site.name }],
+  keywords: [
+    site.name,
+    "Shubham Kumar IIIT Ranchi",
+    "Shubham Kumar Ranchi",
+    "Shubham Kumar Software Engineer",
+    "Shubham Kumar Software Developer",
+    "IIIT Ranchi",
+    "Software Developer",
+    "Backend Engineer",
+    "Full Stack Developer",
+    "Competitive Programmer",
+    "TypeScript",
+    "Next.js",
+    "Node.js",
+    "PostgreSQL",
+    "Redis",
+    "Docker",
+  ],
+  authors: [{ name: site.name, url: site.url }],
   creator: site.name,
   /**
    * Canonical on every page. Resolved against `metadataBase`, so the
@@ -31,13 +51,28 @@ export const metadata: Metadata = {
    */
   alternates: { canonical: "/" },
   openGraph: {
-    title: `${site.name} — ${site.role}`,
+    title: defaultTitle,
     description,
+    url: site.url,
+    siteName: site.name,
     type: "website",
     locale: "en_US",
   },
-  twitter: { card: "summary_large_image", title: site.name, description },
-  robots: { index: true, follow: true },
+  twitter: {
+    card: "summary_large_image",
+    title: defaultTitle,
+    description,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   /**
    * Google Search Console ownership proof goes here, as
    * `verification: { google: "<token>" }`. It is not a secret — it is

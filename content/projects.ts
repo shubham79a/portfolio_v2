@@ -1,3 +1,5 @@
+export type ProjectCategory = "Systems" | "AI & Retrieval" | "Full-Stack";
+
 export interface ProjectLink {
   label: string;
   href: string;
@@ -9,6 +11,10 @@ export interface Project {
   name: string;
   /** One line, written to say what the thing *is* — not to sell it */
   summary: string;
+  year?: string;
+  category: ProjectCategory;
+  /** Shown in the homepage Selected work section (keep to ~4 flagship builds) */
+  featured?: boolean;
   points: string[];
   stack: string[];
   links: ProjectLink[];
@@ -17,6 +23,9 @@ export interface Project {
 export const projects: Project[] = [
   {
     name: "QueueFlow",
+    year: "2026",
+    category: "Systems",
+    featured: true,
     summary:
       "A distributed job queue built on raw Redis primitives rather than a library, so that every delivery guarantee in it is one I had to make myself.",
     points: [
@@ -40,30 +49,10 @@ export const projects: Project[] = [
     ],
   },
   {
-    name: "DevArcade",
-    summary:
-      "A coding-interview preparation platform that runs submitted code in several languages and tracks how far through a path you actually are.",
-    points: [
-      "Structured learning paths, chapter-wise progress tracking and subscription-gated content over a normalized PostgreSQL schema.",
-      "Judge0 for multi-language execution (C++, Java, Python), handling asynchronous submission tokens, result polling and per-submission resource limits.",
-      "Clerk authentication with subscription-tier authorization enforced server-side, so premium content cannot be reached by calling the API directly, plus an XP-based progression system.",
-    ],
-    stack: ["Next.js", "TypeScript", "PostgreSQL", "Clerk", "Judge0"],
-    links: [
-      {
-        label: "Live",
-        href: "https://interview-os-three.vercel.app/",
-        display: "interview-os-three.vercel.app",
-      },
-      {
-        label: "Source",
-        href: "https://github.com/shubham79a/dev-arcade",
-        display: "github.com/shubham79a/dev-arcade",
-      },
-    ],
-  },
-  {
     name: "DocVault",
+    year: "2026",
+    category: "AI & Retrieval",
+    featured: true,
     summary:
       "A tenant-isolated RAG document chat built from scratch without an orchestration framework, so that retrieval isolation, table parsing, and citation grounding are enforced directly in SQL.",
     points: [
@@ -95,6 +84,9 @@ export const projects: Project[] = [
   },
   {
     name: "StagePass",
+    year: "2026",
+    category: "Full-Stack",
+    featured: true,
     summary:
       "A full-stack event discovery and ticket booking platform that uses PostgreSQL row-level locking and transactional seat accounting to prevent overselling under concurrent load.",
     points: [
@@ -120,4 +112,64 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    name: "DevArcade",
+    year: "2025",
+    category: "Full-Stack",
+    featured: true,
+    summary:
+      "A coding-interview preparation platform that runs submitted code in several languages and tracks how far through a path you actually are.",
+    points: [
+      "Structured learning paths, chapter-wise progress tracking and subscription-gated content over a normalized PostgreSQL schema.",
+      "Judge0 for multi-language execution (C++, Java, Python), handling asynchronous submission tokens, result polling and per-submission resource limits.",
+      "Clerk authentication with subscription-tier authorization enforced server-side, so premium content cannot be reached by calling the API directly, plus an XP-based progression system.",
+    ],
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "Clerk", "Judge0"],
+    links: [
+      {
+        label: "Live",
+        href: "https://interview-os-three.vercel.app/",
+        display: "interview-os-three.vercel.app",
+      },
+      {
+        label: "Source",
+        href: "https://github.com/shubham79a/dev-arcade",
+        display: "github.com/shubham79a/dev-arcade",
+      },
+    ],
+  },
+  {
+    name: "JobHunt",
+    category: "Full-Stack",
+    summary:
+      "A full-stack job portal with separate Student and Recruiter workflows for job discovery, one-click applications, candidate shortlisting, and application tracking.",
+    points: [
+      "Engineered distinct Student and Recruiter roles supporting one-click applications, multi-criteria job filtering (role, salary, location), and real-time application tracking across 200+ users.",
+      "Built student profile management (resume updates, skill tracking, application history) alongside recruiter tools for company creation, job postings, candidate shortlisting, and hiring workflows, improving platform efficiency by 30%.",
+      "Secured endpoints with JWT-based authentication and role-based authorization (blocking 99% of unauthorized access attempts), paired with an analytics dashboard for applications, saved jobs, and shortlisted candidates (+25% engagement).",
+    ],
+    stack: [
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "shadcn/ui",
+      "JWT",
+      "Motion",
+    ],
+    links: [
+      {
+        label: "Live",
+        href: "https://job-portal-opal-nu.vercel.app/",
+        display: "job-portal-opal-nu.vercel.app",
+      },
+      {
+        label: "Source",
+        href: "https://github.com/shubham79a/job-portal",
+        display: "github.com/shubham79a/job-portal",
+      },
+    ],
+  },
 ];
+
+export const featuredProjects = projects.filter((project) => project.featured);

@@ -20,32 +20,58 @@ import { education, site, socials } from "@/content/site";
  * structured field is far easier for a scraper to harvest than prose.
  */
 export function PersonSchema() {
+  const personId = `${site.url}/#person`;
+
   const data = {
     "@context": "https://schema.org",
-    "@type": "Person",
-    name: site.name,
-    url: site.url,
-    image: `${site.url}/profile_pic.jpeg`,
-    jobTitle: site.role,
-    description:
-      "Software developer and competitive programmer. B.Tech Computer Science and Engineering at IIIT Ranchi, class of 2027.",
-    alumniOf: {
-      "@type": "CollegeOrUniversity",
-      name: education.institution,
-    },
-    knowsAbout: [
-      "Software development",
-      "Competitive programming",
-      "Data structures and algorithms",
-      "TypeScript",
-      "Node.js",
-      "Next.js",
-      "React",
-      "PostgreSQL",
-      "Redis",
-      "Docker",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": personId,
+        name: site.name,
+        alternateName: ["Shubham Kumar IIIT Ranchi", "shubham79a", "shubham2927"],
+        url: site.url,
+        image: `${site.url}/profile_pic.jpeg`,
+        jobTitle: site.role,
+        description:
+          "Software developer and competitive programmer. B.Tech Computer Science and Engineering at IIIT Ranchi, class of 2027.",
+        homeLocation: {
+          "@type": "Place",
+          name: site.location,
+        },
+        alumniOf: {
+          "@type": "CollegeOrUniversity",
+          name: education.institution,
+        },
+        knowsAbout: [
+          "Software development",
+          "Backend engineering",
+          "Distributed systems",
+          "Competitive programming",
+          "Data structures and algorithms",
+          "TypeScript",
+          "Node.js",
+          "Express",
+          "Next.js",
+          "React",
+          "PostgreSQL",
+          "pgvector",
+          "Prisma",
+          "Redis",
+          "Docker",
+        ],
+        mainEntityOfPage: site.url,
+        sameAs: socials.map((s) => s.href),
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${site.url}/#website`,
+        url: site.url,
+        name: `${site.name} — Software Developer · IIIT Ranchi`,
+        publisher: { "@id": personId },
+        about: { "@id": personId },
+      },
     ],
-    sameAs: socials.map((s) => s.href),
   };
 
   return (
