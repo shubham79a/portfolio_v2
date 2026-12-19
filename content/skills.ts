@@ -43,6 +43,7 @@ export const skills: SkillGroup[] = [
       { name: "BullMQ", icon: null },
       { name: "Prisma", icon: "prisma" },
       { name: "Drizzle ORM", icon: "drizzle" },
+      { name: "Zod", icon: "zod" },
     ],
   },
   {
@@ -52,12 +53,15 @@ export const skills: SkillGroup[] = [
       { name: "React.js", icon: "react" },
       { name: "Redux", icon: "redux" },
       { name: "TanStack Query", icon: "reactquery" },
+      { name: "Tailwind CSS", icon: "tailwindcss" },
+      { name: "shadcn/ui", icon: "shadcnui" },
     ],
   },
   {
     label: "Databases",
     items: [
       { name: "PostgreSQL", icon: "postgresql" },
+      { name: "pgvector", icon: null },
       { name: "MySQL", icon: "mysql" },
       { name: "MongoDB", icon: "mongodb" },
       { name: "Redis", icon: "redis" },
@@ -71,6 +75,7 @@ export const skills: SkillGroup[] = [
       { name: "Git", icon: "git" },
       { name: "GitHub", icon: "github" },
       { name: "Postman", icon: "postman" },
+      { name: "Vitest", icon: "vitest" },
       { name: "Google Cloud Platform", icon: "googlecloud" },
     ],
   },

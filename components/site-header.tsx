@@ -187,6 +187,17 @@ export function SiteHeader() {
               </a>
             ))}
             <Link
+              href="/projects"
+              className={cn(
+                "text-xs transition-colors duration-300",
+                pathname === "/projects"
+                  ? "text-accent"
+                  : "text-muted hover:text-accent"
+              )}
+            >
+              Projects
+            </Link>
+            <Link
               href="/stats"
               className={cn(
                 "text-xs transition-colors duration-300",
@@ -241,9 +252,24 @@ export function SiteHeader() {
                 ))}
                 <li>
                   <Link
+                    href="/projects"
+                    onClick={() => setOpen(false)}
+                    className={cn(
+                      "block border-b border-line py-4 text-sm",
+                      pathname === "/projects" ? "text-accent" : "text-ink"
+                    )}
+                  >
+                    Projects
+                  </Link>
+                </li>
+                <li>
+                  <Link
                     href="/stats"
                     onClick={() => setOpen(false)}
-                    className="block py-4 text-sm text-accent"
+                    className={cn(
+                      "block py-4 text-sm",
+                      pathname === "/stats" ? "text-accent" : "text-ink"
+                    )}
                   >
                     Stats
                   </Link>

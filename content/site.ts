@@ -33,7 +33,7 @@ export const site = {
    * would have had these pages declare that site the original.
    */
   url: "https://shubham-kumar79.vercel.app",
-  resume: "https://drive.google.com/file/d/17Y7WTjbxhAN6RUtMAlEm2RqzIx_ouhCG/view?usp=drive_link",
+  resume: "/resume.pdf",
 } as const;
 
 export interface SocialLink {
